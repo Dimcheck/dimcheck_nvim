@@ -43,6 +43,20 @@ Plug 'vim-airline/vim-airline-themes'
 "Tree explorer
 Plug 'scrooloose/nerdtree'
 
+" Telescope - Fuzzy finder
+Plug 'nvim-lua/plenary.nvim'
+Plug 'nvim-telescope/telescope.nvim'
+
+" UI icons (Lua dependent)
+Plug 'nvim-tree/nvim-web-devicons'
+
+" UI icons (NerdTree)
+Plug 'ryanoasis/vim-devicons'
+
+" Tree-sitter
+Plug 'nvim-treesitter/nvim-treesitter', {'branch': 'main'}
+
+
 call plug#end()
 
 "___________________________________________"
@@ -56,6 +70,8 @@ call plug#end()
 
 "Load Lua configuration file
 lua require('cmp_config')
+lua require('telescope_config')
+lua require('treesitter_config')
 
 "Show line numbers
 set number
@@ -65,7 +81,7 @@ set updatetime=100
 set signcolumn=auto
 
 "Airline_theme
-let g:airline_theme='bubblegum'
+let g:airline_theme='murmur'
 
 "Tree explorer keybind
 nnoremap <C-b> :NERDTreeToggle<CR>
@@ -78,3 +94,7 @@ highlight NonText ctermbg=none
 
 "Use system clipboard
 set clipboard=unnamedplus
+
+" Setup Airline
+let g:airline#extensions#tabline#enabled = 1
+let g:airline_powerline_fonts = 1
