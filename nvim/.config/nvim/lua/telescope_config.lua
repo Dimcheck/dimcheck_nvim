@@ -1,8 +1,17 @@
 local telescope = require('telescope')
 local builtin = require('telescope.builtin')
+local actions = require('telescope.actions')
 
 telescope.setup({
     defaults = {
+        mappings = {
+            i = {
+                ["<CR>"] = actions.select_tab,
+            },
+            n = {
+                ["<CR>"] = actions.select_tab,
+            },
+        },
         file_ignore_patterns = {
             "node_modules",
             "%.git/"
