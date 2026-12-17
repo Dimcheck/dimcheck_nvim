@@ -44,17 +44,21 @@ cmp.setup.cmdline(':', {
 })
 
 -- Configure LSP servers for Python, JavaScript, and HTML
-local lspconfig = require('lspconfig')
 local capabilities = require('cmp_nvim_lsp').default_capabilities()
 
-lspconfig.pyright.setup {
+vim.lsp.config('pyright', {
   capabilities = capabilities
-}
+})
 
-lspconfig.ts_ls.setup {
+vim.lsp.config('ts_ls', {
   capabilities = capabilities
-}
+})
 
-lspconfig.html.setup {
+vim.lsp.config('html', {
   capabilities = capabilities
-}
+})
+
+-- Enable language servers
+vim.lsp.enable('pyright')
+vim.lsp.enable('ts_ls')
+vim.lsp.enable('html')
