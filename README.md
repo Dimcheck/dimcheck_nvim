@@ -3,8 +3,18 @@
 2. Run:
 > ```bash
 > stow -v -t $HOME nvim
-> sudo pacman -S ripgrep fd tree-sitter-cli base-devel
 > ```
+
+>> Arch
+>>```bash
+>> sudo pacman -S ripgrep fd tree-sitter-cli base-devel
+>>```
+
+>> MacOS
+>>```bash
+>> brew install ripgrep fd tree-sitter-cli
+>>```
+
 
 1. Install [vim-plug](https://github.com/junegunn/vim-plug)
 2. Open `nvim` and run:
